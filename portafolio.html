@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diana Viveros — Frontend Engineer & Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF7F2;
+    --beige: #EDE8DF;
+    --beige-mid: #D6CEBC;
+    --rose: #C9727A;
+    --rose-light: #F2D9DA;
+    --rose-dark: #9E4E55;
+    --ink: #2C2820;
+    --ink-mid: #6B6359;
+    --ink-light: #9E9488;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px;
+    height: 10px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+  }
+
+  .cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+    opacity: 0.5;
+  }
+
+  body:has(a:hover) .cursor,
+  body:has(button:hover) .cursor { width: 16px; height: 16px; }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring { width: 48px; height: 48px; border-color: var(--rose-dark); opacity: 0.8; }
+
+  /* Page load animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes slideRight {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: transparent;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(250, 247, 242, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--beige);
+    box-shadow: 0 1px 18px rgba(44,40,32,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    animation: fadeIn 0.6s ease both;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    animation: fadeIn 0.6s 0.1s ease both;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: none;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  section { padding: 100px 2rem 80px; max-width: 860px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    padding-top: 140px;
+    padding-bottom: 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.65s 0.2s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.65s 0.32s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.65s 0.44s ease both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 12px 24px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.18s;
+    display: inline-block;
+    cursor: none;
+  }
+
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid var(--beige-mid);
+    color: var(--ink-mid);
+    padding: 12px 24px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.18s;
+    display: inline-block;
+    cursor: none;
+  }
+
+  .btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .stat-card {
+    background: var(--beige);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,40,32,0.08); }
+  .stat-card:first-child { background: var(--rose-light); }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-mid);
+    letter-spacing: 0.04em;
+    text-align: right;
+    line-height: 1.4;
+    max-width: 140px;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .pill {
+    background: var(--beige);
+    color: var(--ink-mid);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .pill:hover { background: var(--rose-light); color: var(--rose-dark); }
+
+  /* Section eyebrow */
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .eyebrow-line {
+    flex: 1;
+    height: 1px;
+    background: var(--beige-mid);
+    transform-origin: left;
+  }
+
+  .eyebrow-line.animate {
+    animation: slideRight 0.7s ease both;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3.5vw, 36px);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--ink-mid);
+    margin-bottom: 1rem;
+    font-size: 15px;
+  }
+
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .detail-block {
+    border-left: 2px solid var(--rose-light);
+    padding-left: 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .detail-block:hover { border-color: var(--rose); }
+
+  .detail-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .detail-content {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Projects */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--beige);
+    align-items: start;
+    transition: background 0.2s;
+    position: relative;
+    cursor: none;
+  }
+
+  .project-item::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    right: -1.5rem;
+    top: 0;
+    bottom: 0;
+    background: var(--beige);
+    opacity: 0;
+    border-radius: 4px;
+    transition: opacity 0.25s ease;
+    z-index: 0;
+  }
+
+  .project-item:hover::before { opacity: 1; }
+  .project-item > * { position: relative; z-index: 1; }
+
+  .project-item:first-child { border-top: 1px solid var(--beige); }
+
+  .project-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--rose);
+    padding-top: 4px;
+    font-style: italic;
+  }
+
+  .project-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-company {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    background: transparent;
+    border: 1px solid var(--beige-mid);
+    color: var(--ink-mid);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .project-item:hover .tag { border-color: var(--rose-light); }
+
+  .project-arrow {
+    font-size: 20px;
+    color: var(--beige-mid);
+    padding-top: 4px;
+    transition: color 0.2s, transform 0.25s ease;
+  }
+
+  .project-item:hover .project-arrow { color: var(--rose); transform: translateX(4px); }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--beige);
+    padding: 1.5rem;
+    border-radius: 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .skill-group:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(44,40,32,0.08); }
+
+  .skill-group-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .skill-item {
+    font-size: 14px;
+    color: var(--ink);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--beige-mid);
+    line-height: 1.5;
+  }
+
+  .skill-item:last-child { border-bottom: none; }
+
+  /* Contact */
+  .contact-section {
+    background: var(--ink);
+    max-width: 100%;
+    padding: 80px 2rem;
+    margin-top: 0;
+  }
+
+  .contact-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-left h2 {
+    font-family: 'DM Serif Display', serif;
+    color: var(--cream);
+    font-size: clamp(28px, 3.5vw, 42px);
+    margin-bottom: 1rem;
+  }
+
+  .contact-left p {
+    color: var(--ink-light);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #3d3830;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-link:hover { border-color: var(--rose); background: rgba(201, 114, 122, 0.06); transform: translateX(4px); }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    background: #3d3830;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--cream);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .contact-link:hover .contact-link-icon { background: var(--rose-dark); }
+
+  .contact-link-body .label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 2px;
+  }
+
+  .contact-link-body .value {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* Copy feedback */
+  .copy-badge {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--rose);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .contact-link.copied .copy-badge { opacity: 1; }
+
+  /* CTA disponibilidad */
+  .availability-strip {
+    background: var(--rose-light);
+    border: 1px solid var(--rose);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.65s 0.5s ease both;
+  }
+
+  .availability-dot {
+    width: 8px;
+    height: 8px;
+    background: #4CAF82;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse-dot 2s ease infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,130,0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(76,175,130,0); }
+  }
+
+  .availability-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--rose-dark);
+    font-weight: 500;
+  }
+
+  .availability-cta {
+    font-size: 12px;
+    color: var(--rose-dark);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid currentColor;
+    transition: opacity 0.2s;
+    cursor: none;
+  }
+
+  .availability-cta:hover { opacity: 0.7; }
+
+  footer {
+    background: var(--ink);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid #3d3830;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+  }
+
+  footer span { color: var(--rose); }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .project-item { grid-template-columns: 50px 1fr auto; gap: 1rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Diana Viveros</a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="max-width: 860px; margin: 0 auto;">
+  <div class="hero-left">
+    <p class="hero-label">Frontend Engineer & Designer</p>
+    <h1>Diseño y<br>construyo a<br>la <em>vez</em></h1>
+
+    <div class="availability-strip">
+      <div class="availability-dot"></div>
+      <span class="availability-text">Disponible para proyectos remotos</span>
+      <a href="mailto:dviveros641@gmail.com" class="availability-cta">Escribir ahora</a>
+    </div>
+
+    <p class="hero-desc">Desarrollo interfaces modernas con criterio visual. Especializada en healthtech, con sistemas reales desplegados en producción.</p>
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+      <a href="#contacto" class="btn-outline">Hablemos</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num" data-target="3">0</div>
+      <div class="stat-label">sistemas en producción en Medens</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="2" data-suffix="+">0</div>
+      <div class="stat-label">años en healthtech full-stack</div>
+    </div>
+    <div class="stack-pills">
+      <span class="pill">React</span>
+      <span class="pill">.NET / C#</span>
+      <span class="pill">PostgreSQL</span>
+      <span class="pill">Figma</span>
+      <span class="pill">PWA</span>
+      <span class="pill">PHP</span>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" style="background: var(--beige); max-width: 100%; padding: 80px 2rem;">
+  <div style="max-width: 860px; margin: 0 auto;">
+    <div class="section-eyebrow reveal">
+      <span class="eyebrow-label">Sobre mí</span>
+      <div class="eyebrow-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>Dev con ojo de diseñadora</h2>
+        <p>Soy desarrolladora full-stack con sensibilidad de diseño, ubicada en Tula de Allende, Hidalgo. Trabajo desde la planeación hasta el despliegue en producción.</p>
+        <p>Me especializo en frontend e interfaces de usuario. Tomo decisiones visuales y las implemento — no necesito que alguien diseñe por mí, y tampoco que alguien me diga cómo construir lo que diseñé.</p>
+        <p>Busco roles remotos en startups donde el producto y el frontend sean el foco.</p>
+      </div>
+      <div class="about-details reveal" style="transition-delay: 0.12s;">
+        <div class="detail-block">
+          <div class="detail-title">Educación</div>
+          <div class="detail-content">Ing. en Desarrollo y Gestión de Software (en curso)<br>TSU en Desarrollo de Software Multiplataforma</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-title">Ubicación</div>
+          <div class="detail-content">Tula de Allende, Hidalgo, México<br>Disponible para trabajo remoto</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-title">Idiomas</div>
+          <div class="detail-content">Español — Nativo<br>Inglés — B1 certificado</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-title">Disponibilidad</div>
+          <div class="detail-content">Honorarios / Freelance<br>RFC activo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" style="max-width: 860px; margin: 0 auto; padding: 100px 2rem 80px;">
+  <div class="section-eyebrow reveal">
+    <span class="eyebrow-label">Proyectos</span>
+    <div class="eyebrow-line"></div>
+  </div>
+  <h2 class="reveal">Trabajo real,<br>en producción</h2>
+  <p class="reveal" style="color: var(--ink-mid); margin-bottom: 3rem; font-size: 15px; transition-delay: 0.08s;">Todos los proyectos fueron desarrollados para Medens, sistema de salud.</p>
+
+  <div class="projects-list">
+    <div class="project-item reveal" style="transition-delay: 0.05s;">
+      <div class="project-num">01</div>
+      <div class="project-body">
+        <div class="project-company">Medens — Healthtech</div>
+        <h3>Sistema de Hemodiálisis</h3>
+        <p class="project-desc">Módulos clínicos completos: historial del paciente, eventos adversos, calidad clínica, métricas operacionales y financieras. Desarrollado con reuniones directas con personal médico como usuarios finales.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">.NET / C#</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Full-stack</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay: 0.1s;">
+      <div class="project-num">02</div>
+      <div class="project-body">
+        <div class="project-company">Medens — Healthtech</div>
+        <h3>Inventario y Activos Fijos</h3>
+        <p class="project-desc">CRUD con paginado, generación e impresión de códigos QR, PWA con service worker, catálogos de proveedores, responsables y categorías. Deployado en IIS / Somee.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">PWA</span>
+          <span class="tag">Service Worker</span>
+          <span class="tag">QR</span>
+          <span class="tag">IIS</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay: 0.15s;">
+      <div class="project-num">03</div>
+      <div class="project-body">
+        <div class="project-company">Medens — Healthtech</div>
+        <h3>Identidad Visual & Web</h3>
+        <p class="project-desc">Diseño de página web, definición de identidad de marca. Trabajo con equipos de marketing y comercial, entrega de bocetos e iteraciones. Archivos en Figma/Canva.</p>
+        <div class="project-tags">
+          <span class="tag">Figma</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Branding</span>
+          <span class="tag">UX</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay: 0.2s;">
+      <div class="project-num">04</div>
+      <div class="project-body">
+        <div class="project-company">Medens — Healthtech</div>
+        <h3>Sistema de Cocina Hospitalaria</h3>
+        <p class="project-desc">Gestión operativa de cocina hospitalaria. Sistema interno que optimiza la coordinación entre el área clínica y el servicio de alimentación.</p>
+        <div class="project-tags">
+          <span class="tag">Full-stack</span>
+          <span class="tag">React</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background: var(--beige); max-width: 100%; padding: 80px 2rem;">
+  <div style="max-width: 860px; margin: 0 auto;">
+    <div class="section-eyebrow reveal">
+      <span class="eyebrow-label">Skills</span>
+      <div class="eyebrow-line"></div>
+    </div>
+    <h2 class="reveal" style="margin-bottom: 2.5rem;">Stack técnico</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal" style="transition-delay: 0.05s;">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-item">React</div>
+        <div class="skill-item">HTML & CSS</div>
+        <div class="skill-item">PWA / Service Workers</div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay: 0.1s;">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-item">.NET / C#</div>
+        <div class="skill-item">PHP</div>
+        <div class="skill-item">IIS / Somee</div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay: 0.15s;">
+        <div class="skill-group-title">Diseño</div>
+        <div class="skill-item">Figma</div>
+        <div class="skill-item">Canva</div>
+        <div class="skill-item">Branding & UX</div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay: 0.2s;">
+        <div class="skill-group-title">Bases de datos</div>
+        <div class="skill-item">PostgreSQL</div>
+        <div class="skill-item">SQL Server</div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay: 0.25s;">
+        <div class="skill-group-title">Herramientas</div>
+        <div class="skill-item">Git</div>
+        <div class="skill-item">Generación de QR</div>
+      </div>
+      <div class="skill-group reveal" style="background: var(--rose-light); transition-delay: 0.3s;">
+        <div class="skill-group-title">Idiomas</div>
+        <div class="skill-item">Español — Nativo</div>
+        <div class="skill-item">Inglés — B1 cert.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <h2>¿Trabajamos<br>juntos?</h2>
+      <p>Estoy disponible para proyectos remotos, especialmente en healthtech o productos con foco en frontend y UX. RFC activo, esquema de honorarios.</p>
+    </div>
+    <div class="contact-links reveal" style="transition-delay: 0.12s;">
+
+      <!-- Email: copia al portapapeles -->
+      <a href="mailto:dviveros641@gmail.com" class="contact-link" id="emailLink" data-copy="dviveros641@gmail.com">
+        <div class="contact-link-icon">✉</div>
+        <div class="contact-link-body">
+          <div class="label">Email</div>
+          <div class="value">dviveros641@gmail.com</div>
+        </div>
+        <span class="copy-badge">Copiado</span>
+      </a>
+
+      <!-- WhatsApp: abre directo -->
+      <a href="https://wa.me/527732225528" class="contact-link" target="_blank" rel="noopener">
+        <div class="contact-link-icon">💬</div>
+        <div class="contact-link-body">
+          <div class="label">WhatsApp — Abre directo</div>
+          <div class="value">773 222 55 28</div>
+        </div>
+      </a>
+
+      <!-- LinkedIn: abre directo -->
+      <a href="https://www.linkedin.com/in/diana-viveros-329212306" class="contact-link" target="_blank" rel="noopener">
+        <div class="contact-link-icon">in</div>
+        <div class="contact-link-body">
+          <div class="label">LinkedIn — Ver perfil</div>
+          <div class="value">diana-viveros-329212306</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Diana Guadalupe Viveros Migueles &nbsp;·&nbsp; Tula de Allende, Hidalgo &nbsp;·&nbsp; <span>dviveros641@gmail.com</span></p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top  = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.14;
+    ringY += (mouseY - ringY) * 0.14;
+    ring.style.left = ringX + 'px';
+    ring.style.top  = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Nav scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  // Scroll reveal via IntersectionObserver
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate eyebrow line if present
+        const line = entry.target.querySelector?.('.eyebrow-line');
+        if (line) line.classList.add('animate');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation for stat numbers
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => statObserver.observe(el));
+
+  // Email: copy to clipboard + feedback
+  const emailLink = document.getElementById('emailLink');
+  if (emailLink) {
+    emailLink.addEventListener('click', function(e) {
+      const email = this.dataset.copy;
+      if (navigator.clipboard) {
+        e.preventDefault();
+        navigator.clipboard.writeText(email).then(() => {
+          this.classList.add('copied');
+          setTimeout(() => this.classList.remove('copied'), 2000);
+        });
+      }
+      // If clipboard API not available, falls through to mailto href
+    });
+  }
+</script>
+</body>
+</html>
