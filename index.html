@@ -8,13 +8,10 @@
 <meta property="og:title" content="Diana Viveros | Diseñadora UX/UI">
 <meta property="og:description" content="Interfaces web y móviles para sistemas de salud, del wireframe al código.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -23,11 +20,6 @@
   <nav aria-label="Principal">
     <a href="#proyectos">Proyectos</a>
     <a href="#sobre-mi">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Activar modo nocturno">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.500 4a8.500 8.500 0 1010.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
   </nav>
 </header>
 
@@ -35,7 +27,7 @@
 <section class="hero" id="inicio">
 <div class="hero-text">
   <h1>Diseño interfaces claras para sistemas de salud y las llevo hasta el código.</h1>
-  <p class="about">Soy Diana Viveros, de Tula de Allende, Hidalgo. Estudié el TSU en Desarrollo de Software Multiplataforma y soy egresada de Ingeniería en Desarrollo y Gestión de Software (titulación en trámite) en la Universidad Tecnológica Tula-Tepeji. Combino la experiencia en desarrollo con lo visual: diseño interfaces pensando en quienes las usan y las llevo hasta el código, para que el paso a desarrollo sea claro. Estoy disponible para trabajo remoto.</p>
+  <p class="about">Soy desarrolladora de software y estoy orientando mi carrera al diseño UX/UI. En Medens (desde enero de 2026) diseño y desarrollo interfaces para sistemas de salud en producción: hablo con los usuarios, hago wireframes e iteraciones en Figma y Canva, y los implemento con React, HTML, CSS y JavaScript.</p>
   <div class="cta">
     <a class="btn primary" href="#proyectos">Ver proyectos</a>
     <a class="btn" href="cv/CV_Diana_Viveros_UXUI.pdf" download>Descargar CV</a>
@@ -51,7 +43,7 @@
 
 <section id="proyectos">
   <div class="band"><h2>Proyectos</h2></div>
-  <p class="sub">Abre cada uno para ver el caso.</p>
+  <p class="sub">Todos realizados en Medens (sector salud). Abre cada uno para ver el caso.</p>
 
 <!-- Para poner una imagen, cambia el <div class="ph">...</div> de cada marco por:
      <img src="assets/img/NOMBRE.jpg" alt="Descripción de la imagen" width="800" height="800" loading="lazy">
@@ -66,12 +58,13 @@
     <details><summary>Ver caso</summary>
       <dl>
         <dt>Problema y usuarios</dt><dd>Medens iba a lanzar una membresía y hacía falta una forma de que cada paciente consultara su información. Los usuarios son pacientes, muchos adultos mayores con poca experiencia digital.</dd>
-        <dt>Qué incluye</dt><dd>Horarios de atención, días disponibles, tarjeta de identificación, días restantes de la membresía, sus beneficios y un apartado de sugerencias. Se entra con usuario y contraseña que llegan al correo y por mensaje a WhatsApp.</dd>
+        <dt>Qué incluye</dt><dd>Horarios de atención, días disponibles, tarjeta de identificación, días restantes de la membresía, sus beneficios y un apartado de sugerencias. Se entra con usuario y contraseña que llegan al correo, junto con el número de paciente.</dd>
         <dt>Mi rol</dt><dd>Administración y coordinación del proyecto, comunicación con el cliente final y desarrollo de la aplicación PWA.</dd>
-        <dt>Decisiones de diseño</dt><dd>Nos inspiramos en Pinterest para el diseño de aplicaciones móviles, aplicando y priorizando el diseño responsivo. La tarjeta de identificación se inspira en cómo se muestran los boletos en Wallet de iPhone: tiene movimiento y, por detrás, el código QR.</dd>
-        <dt>Validación</dt><dd>La validé con encuestas dentro de la misma aplicación, dirigidas a los usuarios. Una necesidad que surgió fue que algunos pacientes querían ver su número de ficha de la empresa, así que agregué un campo para asignarlo en los datos del usuario.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Aprendí sobre jerarquía de información y diseño para aplicaciones móviles, y retomé lo aprendido para trabajar con PWA. También configuré un servicio en Node.js para usar WhatsApp.</dd>
+        <dt>Decisiones de diseño</dt><dd>Diseño claro y plano, tipografía del sistema y menú principal en carrusel para una navegación sencilla.</dd>
+        <dt>Validación</dt><dd>Lo probé con usuarios finales y con mi jefe directo, del área comercial. Algunos necesitaban ver su número de ficha de la empresa, así que agregué un campo para asignarlo en los datos del usuario.</dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
+      <div class="shots"><span class="todo">[Agregar capturas en assets/img: wireframes y pantallas finales]</span></div>
     </details>
   </article>
 
@@ -82,11 +75,12 @@
     <p class="tools">Figma · PHP · JavaScript</p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema y usuarios</dt><dd>Los usuarios son cajeros y administrativos. El punto de venta anterior era poco intuitivo y no permitía auditar correctamente los ingresos, los cortes de caja, las salidas, etc. Por ello, nos coordinamos directamente con el personal de caja para hacer los cambios que ellos quisieran, siempre y cuando no rompieran con nuestra lógica.</dd>
+        <dt>Problema y usuarios</dt><dd>Cajeros que usan el sistema todo el día. <span class="todo">[COMPLETAR: qué fallaba en la interfaz anterior]</span></dd>
         <dt>Decisiones de diseño</dt><dd>Vista nocturna, estilo sencillo y barra de navegación horizontal.</dd>
-        <dt>Validación</dt><dd>La hice con caja y farmacia, que son quienes venden día a día, mediante preguntas sobre si se han sentido cómodos usando el sistema y si hay algo que no les ha gustado.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Mayor satisfacción para el usuario final, mayor trazabilidad y auditoría, y resúmenes a la mano.</dd>
+        <dt>Validación</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
+      <div class="shots"><span class="todo">[Agregar antes y después]</span></div>
     </details>
   </article>
 
@@ -97,11 +91,12 @@
     <p class="tools">React · .NET 8 / C# · PostgreSQL · Figma</p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema y usuarios</dt><dd>Dirección (los jefes) necesitaba auditar el estado del área de hemodiálisis.</dd>
-        <dt>Proceso</dt><dd>El proceso fue a través de solicitudes de cambios con el controller, personal médico y de enfermería, con análisis de necesidades, flujos de navegación e implementación en React, con usuarios y permisos.</dd>
-        <dt>Validación</dt><dd>La validación final fue con el usuario final (el jefe), quien quedó satisfecho.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Aprendí la importancia de definir primero los alcances del proyecto para evitar que el desarrollo se alargue innecesariamente. Fue mi primer sistema en producción.</dd>
+        <dt>Problema y usuarios</dt><dd>Personal médico y finanzas. <span class="todo">[COMPLETAR]</span></dd>
+        <dt>Proceso</dt><dd>Reuniones con personal médico, análisis de necesidades, flujos de navegación e implementación en React, con usuarios y permisos.</dd>
+        <dt>Validación</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
+      <div class="shots"><span class="todo">[Agregar capturas sin datos de pacientes reales]</span></div>
     </details>
   </article>
 
@@ -112,23 +107,20 @@
     <p class="tools">Figma · Canva · HTML · CSS · JavaScript</p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema</dt><dd>Medens no tenía una página web bien hecha. Tenía el logo, pero no una definición de colores, tipografías, tamaños, etc.</dd>
-        <dt>Proceso</dt><dd>Hice benchmarking de varias clínicas de hemodiálisis para ver cómo tenían construida su página web. Trabajé directamente con el equipo de dirección y de marketing para levantar los requerimientos, y después con bocetos, iteraciones y desarrollo responsive. Se definió un estándar para los productos digitales.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Sitio web: <a href="https://medens.com.mx/hemodialisis/" target="_blank" rel="noopener">medens.com.mx/hemodialisis</a>. Fue mi primer proyecto de este tipo: aprendí a planear una página web, a definir para quién va dirigida y qué información conviene mostrar, y la importancia de la coherencia visual, entre otras cosas.</dd>
+        <dt>Proceso</dt><dd>Levantamiento de requerimientos con el equipo comercial, lineamientos visuales, bocetos, iteraciones y desarrollo responsive.</dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR: enlace al sitio y capturas]</span></dd>
       </dl>
     </details>
   </article>
 
   <article class="card">
+    <figure class="frame arch"><div class="ph"><span class="todo">[Imagen: assets/img/inventario.jpg]</span></div></figure>
     <header><span class="num">05</span><h3>Inventario y Activos Fijos</h3><span class="tag">PWA</span></header>
     <p>CRUD con paginado, generación e impresión de códigos QR, catálogos de proveedores, responsables y categorías, como PWA con service worker.</p>
-    <p class="tools">ASP.NET Web Forms · C# · SQL Server · PWA · Service Worker · QR · IIS</p>
+    <p class="tools">React · PWA · Service Worker · QR · IIS</p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Usuarios</dt><dd>Lo usa el controller, quien también lleva el control del activo fijo.</dd>
-        <dt>Mi aporte</dt><dd>Mi aporte fue el módulo de activo fijo. Añadimos un dashboard para saber cuánto dinero tenemos en activo fijo, con el registro de facturas, y evaluaciones por medio de una PWA, en la que se escanea el código QR para registrar el estado del activo fijo.</dd>
-        <dt>Mejoras al sistema existente</dt><dd>El sistema lo había desarrollado otra persona. Corregí los requerimientos anteriores que había definido el controller y rediseñé la interfaz con CSS porque se veía poco estética, buscando una estética más clínica. También añadí filtrado por fechas, por nombre, etc.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Se logró un mayor control del activo fijo de la empresa, de su mantenimiento y del manejo de sus estados, además de saber cuándo van a caducar los activos fijos.</dd>
+        <dt>Mi aporte</dt><dd><span class="todo">[COMPLETAR: qué parte hiciste, ya que fue un sistema que complementaste]</span></dd>
       </dl>
     </details>
   </article>
@@ -137,13 +129,11 @@
     <figure class="frame wide"><img src="assets/img/cocina.webp" alt="Pantalla operativa de cocina con los pedidos por turno (desayuno, comida y cena) y su estado" width="1200" height="596" loading="lazy"></figure>
     <header><span class="num">06</span><h3>Sistema de Cocina Hospitalaria</h3><span class="tag">Full-stack</span></header>
     <p>Sistema interno que coordina el área clínica con el servicio de alimentación.</p>
-    <p class="tools">PHP · Alpine.js · Tailwind CSS · MySQL</p>
+    <p class="tools">React · PHP · PostgreSQL</p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema y usuarios</dt><dd>Los usuarios son cocineros, ayudantes de cocina, nutrición y enfermería. Enfermería se encarga de la administración y declaración de los menús.</dd>
-        <dt>Qué incluye</dt><dd>Menús de desayuno, comida y cena, y la coordinación de la entrega de platillos a los pacientes en hospitalización. Incluye recetas, ingredientes, costos, inventario con lotes y caducidad, mermas y pedidos, pacientes con exclusiones de alimentos, roles y permisos, y auditoría. Las órdenes del día se generan automáticamente con una tarea programada.</dd>
-        <dt>Estado</dt><dd>Aún no está en producción, porque todavía no se ha abierto la cocina del área en el hospital.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Antes del lanzamiento se hizo una revisión técnica del sistema y se prepararon mejoras para evitar órdenes duplicadas, descontar el inventario sin errores cuando varios platillos se sirven a la vez y llevar la auditoría de los cambios. Aprendí a anticipar problemas de duplicados y concurrencia antes de salir a producción.</dd>
+        <dt>Problema y usuarios</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
     </details>
   </article>
@@ -152,14 +142,12 @@
     <figure class="frame wide"><img src="assets/img/gestion.webp" alt="Tableros semanales por área con semáforo de cumplimiento; los nombres y las cifras están difuminados" width="1200" height="594" loading="lazy"></figure>
     <header><span class="num">07</span><h3>Sistema de Gestión</h3><span class="tag">Tableros</span></header>
     <p>Tableros semanales por área con semáforo de cumplimiento. Se llenan en las celdas o pegando desde Excel, PowerPoint o Word, se guardan solos y se pueden presentar o exportar a PowerPoint.</p>
-    <p class="tools">PHP · MySQL · JavaScript · PptxGenJS</p>
+    <p class="tools"><span class="todo">[COMPLETAR: herramientas]</span></p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema y usuarios</dt><dd>Cada usuario, los lunes por la mañana, sube la información de su área para presentarla en la junta. El sistema usa la API del sistema de asistencia. Antes cada usuario editaba una plantilla de PowerPoint, lo que generaba muchos cambios de estética entre las presentaciones, y a veces se agregaban cosas que no correspondían.</dd>
-        <dt>Qué incluye</dt><dd>Se bloquean las semanas anteriores y las futuras. Tiene un módulo de evaluaciones donde el controller sube su evaluación de cada área, una ruleta para definir al azar el orden de las áreas en la junta, y la carga de imágenes. La presentación en PowerPoint se crea de forma automática.</dd>
-        <dt>Mi aporte</dt><dd>Desarrollé todo el sistema. Integré sistemas externos: del sistema de asistencia, las métricas y los usuarios y contraseñas; del sistema de laboratorios, el número de reactivos.</dd>
-        <dt>Validación</dt><dd>Obtuve retroalimentación al sentarme con cada usuario a explicarle cómo usarlo. Algunos se sintieron más cómodos que con la plantilla de PowerPoint. Otros mostraron resistencia al principio, pero cuando les enseñé que se les haría más fácil, les gustó.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>El proceso se hizo más práctico, porque además habilité la opción de copiar y pegar. Aprendí que hay que restringir al usuario lo más posible: los usuarios llenaban semanas que no correspondían, capturaban indicadores incorrectos, etc. También aprendí la importancia de enseñarles a usar el sistema.</dd>
+        <dt>Problema y usuarios</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Mi aporte</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
     </details>
   </article>
@@ -167,12 +155,12 @@
     <figure class="frame wide"><img src="assets/img/laboratorio.webp" alt="Panel del sistema de laboratorio con estudios, órdenes, ingresos y gráficas; las cifras están difuminadas" width="1200" height="597" loading="lazy"></figure>
     <header><span class="num">08</span><h3>Sistema de Laboratorio (LIS)</h3><span class="tag">Full-stack · Salud</span></header>
     <p>Panel de administración de un sistema de laboratorio: estudios y órdenes por periodo, ingresos, ticket promedio, medio de entrega preferido y estudios más frecuentes.</p>
-    <p class="tools">PHP 8 · MySQL · JavaScript · Bootstrap 5 · Node.js · SAP</p>
+    <p class="tools"><span class="todo">[COMPLETAR: herramientas]</span></p>
     <details><summary>Ver caso</summary>
       <dl>
-        <dt>Problema y usuarios</dt><dd>Los usuarios son caja, recepción, químico laboratorista y administrativos. El mayor problema era que a veces había flujos altos de personas, por lo que se integró con SAP para que no tuvieran que navegar entre dos sistemas.</dd>
-        <dt>Mi aporte</dt><dd>Fue un proyecto colaborativo: mi compañero desarrolló la base del sistema y yo me encargué de pulirlo. Mi parte fueron las entregas, las integraciones con SAP, el mantenimiento, el dashboard principal, la descarga de cortes de caja por día, los resúmenes, el servicio de WhatsApp, los puntos de lealtad, las membresías y los paquetes (convenios), entre otras cosas.</dd>
-        <dt>Resultado y aprendizajes</dt><dd>Los resultados fueron el servidor de WhatsApp y la integración con SAP. Aprendí a escuchar a los usuarios, porque caja era quien realmente sufría los problemas del punto de venta anterior. También aprendí a coordinarme con el equipo de SAP, que nos guió en el proceso del cobro.</dd>
+        <dt>Problema y usuarios</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Mi aporte</dt><dd><span class="todo">[COMPLETAR]</span></dd>
+        <dt>Resultado y aprendizajes</dt><dd><span class="todo">[COMPLETAR]</span></dd>
       </dl>
     </details>
   </article>
@@ -180,32 +168,13 @@
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="ctrls">
     <button class="ctrl" type="button" data-dir="-1" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ctrl toggle" type="button" aria-pressed="false" aria-label="Pausar carrusel">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+    </button>
     <button class="ctrl" type="button" data-dir="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
-</section>
-
-<section id="como-trabajo">
-  <div class="band"><h2>Cómo trabajo</h2></div>
-  <p class="bio">Así abordo cada sistema, de principio a fin.</p>
-  <ol class="pasos">
-    <li class="paso">
-      <h3>Hablo con los usuarios</h3>
-      <p>Me siento con quienes usan el sistema a diario, como caja, enfermería, el controller o dirección, para entender qué les cuesta y qué necesitan.</p>
-    </li>
-    <li class="paso">
-      <h3>Defino los alcances</h3>
-      <p>Acordamos qué entra y qué no antes de construir, para no alargar el desarrollo ni acabar con un sistema que crece sin orden.</p>
-    </li>
-    <li class="paso">
-      <h3>Itero con ellos</h3>
-      <p>Atiendo sus solicitudes de cambio y ajusto la interfaz con su retroalimentación, cuidando que no rompa la lógica del sistema.</p>
-    </li>
-    <li class="paso">
-      <h3>Les enseño a usarlo</h3>
-      <p>Me siento con cada usuario a explicarle cómo funciona. Así resuelvo dudas, vence la resistencia al cambio y recojo su opinión para la siguiente versión.</p>
-    </li>
-  </ol>
 </section>
 
 <section id="sobre-mi">
@@ -248,16 +217,10 @@
   </div>
 </section>
 
-<section id="contacto">
-  <div class="band"><h2>¿Interesado?</h2></div>
-  <p class="bio">Cuéntame sobre tu proyecto, con gusto platicamos.</p>
-  <div class="contacto"><a class="btn primary salto" href="mailto:gmigueles318@gmail.com">Escríbeme</a></div>
-</section>
-
 </main>
 
 <footer><p>© <span id="y"></span> Diana Guadalupe Viveros Migueles</p></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="assets/main.js?v=6"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>
